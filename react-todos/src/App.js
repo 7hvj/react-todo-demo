@@ -3,6 +3,7 @@ import React,{useState} from 'react';
 import './App.css';
 import TodoRowItm from './components/TodoRowItm';
 import TodoTable from './components/TodoTable';
+import NewTodoForm from './components/NewTodoForm';
 
 function App() {
 
@@ -12,12 +13,16 @@ function App() {
     { rowNumber: 3, rowDescription: "Do Laundry", rowAssigned: "Charlie"},
     { rowNumber: 4, rowDescription: "Take out Trash", rowAssigned: "David"}
   ])
-  const addTodo = () => {
+  const addTodo = (description, assigned) => {
+    let rowNumber = 0;
     if(todoList.length > 0){
-      const newTodo = { rowNumber: todoList.length + 1, rowDescription: "New Todo", rowAssigned: "Unassigned"};
-      setTodoList(todoList=>[...todoList, newTodo]);
-      console.log(todoList);
+      rowNumber = todoList[todoList.length-1].rowNumber + 1;
+    }else{
+      rowNumber = 1;
     }
+    const newTodo = {rowNumber : rowNumber, rowDescription: description, rowAssigned: assigned};
+    setTodoList(todoList=>[...todoList, newTodo]);
+
   }
   return (
     <div className='mt-5 container'>
@@ -28,6 +33,7 @@ function App() {
           <button className="btn btn-primary" onClick={addTodo}>
             Add New Todo
           </button>
+          <NewTodoForm addTodo={addTodo} />
         </div>
       </div>
     </div>

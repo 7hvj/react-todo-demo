@@ -12,8 +12,12 @@ function TodoTable(props) {
             </thead>
             <tbody>
               {
-                props.todos.map(todp=>(
-                  <TodoRowItm rowNumber={todp.rowNumber} rowDescription={todp.rowDescription} rowAssigned={todp.rowAssigned} />
+                props.todos.map(todo=>(
+                  <TodoRowItm 
+                  key={todo.rowNumber}
+                  rowNumber={todo.rowNumber} 
+                  rowDescription={todo.rowDescription} 
+                  rowAssigned={todo.rowAssigned} />
                 ))
               }
             </tbody>
